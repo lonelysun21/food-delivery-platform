@@ -1,0 +1,25 @@
+{
+  "name": "food-delivery-platform",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lonelysun21/food-delivery-platform.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/lonelysun21/food-delivery-platform/issues"
+  },
+  "homepage": "https://github.com/lonelysun21/food-delivery-platform#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
