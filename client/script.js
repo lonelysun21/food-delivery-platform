@@ -126,8 +126,13 @@ function getConfirmationBanner(isSuccess) {
   `);
 }
 
+const ordersView = document.getElementById('orders-view');
+const ordersList = document.getElementById('orders-list');
+const ordersError = document.getElementById('orders-error');
+const STATUSES = ['pending', 'preparing', 'delivering', 'delivered', 'cancelled'];
+
 function showView(view) {
-  [restaurantsView, menuView, confirmationView].forEach((v) =>
+  [restaurantsView, menuView, confirmationView, ordersView].forEach((v) =>
     v.classList.add('hidden'),
   );
   view.classList.remove('hidden');
@@ -270,12 +275,6 @@ function renderConfirmation(isSuccess, text) {
 }
 
 async function checkout() {
-  if (cart.length === 0) {
-    renderConfirmation(false, 'Добавьте хотя бы одно блюдо в заказ');
-    showView(confirmationView);
-    return;
-  }
-
   const body = {
     customerId: CUSTOMER_ID,
     restaurantId: selectedRestaurant.id,
@@ -310,6 +309,69 @@ document.getElementById('checkout-button').addEventListener('click', checkout);
 document.getElementById('restart-button').addEventListener('click', () => {
   cart = [];
   updateCartUI();
+  showView(restaurantsView);
+});
+
+function showOrdersError(text) {
+  ordersError.textContent = text;
+  ordersError.classList.toggle('hidden', !text);
+}
+
+// PATCH или DELETE, затем обновляем список и показываем ошибку сервера
+async function changeOrder(id, options) {
+  const res = await fetch(`${API}/orders/${id}`, options);
+  let error = '';
+  if (!res.ok) {
+    const data = await res.json();
+    error = `Ошибка ${res.status}: ${data.error}`;
+  }
+  await loadOrders();
+  showOrdersError(error);
+}
+
+async function loadOrders() {
+  showOrdersError('');
+  const res = await fetch(`${API}/orders`);
+  const orders = await res.json();
+
+  ordersList.innerHTML = '';
+  if (orders.length === 0) ordersList.textContent = 'Заказов пока нет';
+
+  orders.forEach((order) => {
+    const row = document.createElement('div');
+    row.className = 'menu-item';
+
+    const title = document.createElement('div');
+    title.textContent = `Заказ №${order.id}`;
+
+    const select = document.createElement('select');
+    STATUSES.forEach((status) => select.add(new Option(status, status)));
+    select.value = order.status;
+    select.addEventListener('change', () =>
+      changeOrder(order.id, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: select.value }),
+      }),
+    );
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'btn btn-ghost';
+    del.textContent = 'Удалить';
+    del.addEventListener('click', () => changeOrder(order.id, { method: 'DELETE' }));
+
+    row.append(title, select, del);
+    ordersList.appendChild(row);
+  });
+}
+
+document.getElementById('orders-button').addEventListener('click', async () => {
+  await loadOrders();
+  showView(ordersView);
+});
+
+document.getElementById('orders-back').addEventListener('click', () => {
   showView(restaurantsView);
 });
 

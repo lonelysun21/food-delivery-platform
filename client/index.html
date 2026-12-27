@@ -19,6 +19,7 @@
           <p class="brand-subtitle">Локальные кухни и быстрый заказ</p>
         </div>
       </div>
+      <button id="orders-button" class="btn btn-ghost" type="button">Мои заказы</button>
       <div id="cart-indicator" class="cart-pill hidden" aria-live="polite"></div>
     </header>
 
@@ -55,6 +56,12 @@
           <div id="confirmation-message"></div>
           <button id="restart-button" class="btn btn-primary" type="button">Сделать новый заказ</button>
         </div>
+      </section>
+      <section id="orders-view" class="view hidden">
+        <button id="orders-back" class="btn btn-ghost" type="button">&larr; К ресторанам</button>
+        <div class="section-head"><h2>Мои заказы</h2></div>
+        <div id="orders-error" class="error-message hidden"></div>
+        <div id="orders-list" class="stack-list"></div>
       </section>
     </main>
   </div>
