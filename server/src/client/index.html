@@ -2,34 +2,62 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Food Delivery</h1>
-    <div id="cart-indicator"></div>
-  </header>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>Food Delivery</h1>
+          <p class="brand-subtitle">Локальные кухни и быстрый заказ</p>
+        </div>
+      </div>
+      <div id="cart-indicator" class="cart-pill hidden" aria-live="polite"></div>
+    </header>
 
-  <main>
-    <section id="restaurants-view">
-      <h2>Рестораны</h2>
-      <div id="restaurants-list"></div>
-    </section>
+    <main class="content">
+      <section id="restaurants-view" class="view">
+        <div class="section-head">
+          <h2>Рестораны</h2>
+          <span class="section-meta">Выберите заведение</span>
+        </div>
+        <div id="restaurants-list" class="grid-list"></div>
+      </section>
 
-    <section id="menu-view" class="hidden">
-      <button id="back-button">&larr; Назад к ресторанам</button>
-      <h2 id="restaurant-name"></h2>
-      <div id="menu-list"></div>
-      <button id="checkout-button">Оформить заказ</button>
-    </section>
+      <section id="menu-view" class="view hidden">
+        <div class="menu-topbar">
+          <button id="back-button" class="btn btn-ghost" type="button">&larr; Назад к ресторанам</button>
+        </div>
+        <div class="section-head menu-head">
+          <h2 id="restaurant-name"></h2>
+          <span id="restaurant-meta" class="section-meta"></span>
+        </div>
+        <div id="menu-list" class="stack-list"></div>
+        <div class="checkout-bar">
+          <div class="checkout-summary">
+            <span class="muted">Итого</span>
+            <strong id="checkout-total">0 тг</strong>
+          </div>
+          <button id="checkout-button" class="btn btn-primary" type="button">Оформить заказ</button>
+        </div>
+      </section>
 
-    <section id="confirmation-view" class="hidden">
-      <h2>Результат заказа</h2>
-      <div id="confirmation-message"></div>
-      <button id="restart-button">Сделать новый заказ</button>
-    </section>
-  </main>
+      <section id="confirmation-view" class="view hidden">
+        <div class="confirmation-card">
+          <h2>Результат заказа</h2>
+          <div id="confirmation-message"></div>
+          <button id="restart-button" class="btn btn-primary" type="button">Сделать новый заказ</button>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>
