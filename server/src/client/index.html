@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Delivery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Food Delivery</h1>
+    <div id="cart-indicator"></div>
+  </header>
+
+  <main>
+    <section id="restaurants-view">
+      <h2>Рестораны</h2>
+      <div id="restaurants-list"></div>
+    </section>
+
+    <section id="menu-view" class="hidden">
+      <button id="back-button">&larr; Назад к ресторанам</button>
+      <h2 id="restaurant-name"></h2>
+      <div id="menu-list"></div>
+      <button id="checkout-button">Оформить заказ</button>
+    </section>
+
+    <section id="confirmation-view" class="hidden">
+      <h2>Результат заказа</h2>
+      <div id="confirmation-message"></div>
+      <button id="restart-button">Сделать новый заказ</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
