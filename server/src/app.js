@@ -17,9 +17,8 @@ app.use('/api/restaurants', restaurantsRouter);
 app.use('/api/orders', ordersRouter);
 app.use('/api/menu-items', menuItemsRouter);
 
-// раздаём клиент (server/src -> ../../client)
-// раздаём клиент (server/src/client)
-app.use(express.static(path.join(__dirname, 'client')));
+// раздаём клиент из папки client/
+app.use(express.static(path.join(__dirname, '../../client')));
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
